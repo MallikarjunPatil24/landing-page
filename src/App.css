@@ -1,38 +1,138 @@
-.App {
-  text-align: center;
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap');
+
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: #f5f5f5;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+.container {
   display: flex;
-  flex-direction: column;
-  align-items: center;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
+  align-items: center;
+  height: 100vh;
+}
+
+.card {
+  width: 320px;
+  padding: 30px 20px;
+  background: white;
+  border-radius: 10px;
+  text-align: center;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+h2 {
+  margin-bottom: 10px;
+  font-weight: 600;
+  font-size: 24px;
+}
+
+p {
+  color: gray;
+  font-size: 14px;
+  margin-bottom: 24px;
+}
+
+/* Buttons */
+button {
+  width: 100%;
+  padding: 12px;
+  margin-top: 10px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 16px;
+  font-family: inherit;
+  transition: opacity 0.2s ease;
+}
+
+button:active {
+  opacity: 0.8;
+}
+
+.primary {
+  background: #6c3cf0;
   color: white;
+  font-weight: 500;
 }
 
-.App-link {
-  color: #61dafb;
+.secondary {
+  background: #e6dcff;
+  color: #6c3cf0;
+  font-weight: 500;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Inputs */
+input:not([type="radio"]) {
+  width: 100%;
+  padding: 14px;
+  margin-top: 15px;
+  border: 1px solid #ccc;
+  border-radius: 8px; /* Rounded inputs */
+  font-family: inherit;
+  box-sizing: border-box;
+  font-size: 15px;
+}
+
+input:not([type="radio"]):focus {
+  outline: none;
+  border-color: #6c3cf0;
+}
+
+/* Signup radio */
+.radio-group {
+  text-align: left;
+  margin-top: 10px;
+}
+
+.radio-group p {
+  color: black;
+  margin-bottom: 5px;
+}
+
+.radio-group label {
+  margin-right: 10px;
+  font-size: 14px;
+  color: gray;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+/* Profile */
+.profile-card {
+  text-align: left;
+}
+
+.profile-info {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.profile-info img {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+}
+
+.profile-info p {
+  margin: 0;
+  margin-top: 5px;
+}
+
+.profile-info h4 {
+  margin: 0;
+}
+
+.desc {
+  margin-top: 20px;
+  font-size: 13px;
+  color: gray;
 }
