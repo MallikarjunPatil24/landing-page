@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import Button from "../components/Button";
 import "./Profile.css";
@@ -19,6 +19,25 @@ export default function Profile() {
     { id: 2, text: "Design system integration" }
   ]);
   const [newNote, setNewNote] = useState("");
+
+  // Theme state initialization from localStorage
+  const [theme, setTheme] = useState(() => {
+    return localStorage.getItem("theme") || "dark";
+  });
+
+  // Toggle theme effect on document element
+  useEffect(() => {
+    if (theme === "dark") {
+      document.documentElement.classList.add("dark");
+    } else {
+      document.documentElement.classList.remove("dark");
+    }
+    localStorage.setItem("theme", theme);
+  }, [theme]);
+
+  const toggleTheme = () => {
+    setTheme(prev => (prev === "dark" ? "light" : "dark"));
+  };
 
   const handleEditToggle = () => {
     if (isEditing) {
@@ -49,6 +68,14 @@ export default function Profile() {
         </div>
         <div className="header-actions">
           <span className="badge-free">Free Mode Unlocked</span>
+          <button
+            onClick={toggleTheme}
+            className="theme-toggle-btn-profile"
+            aria-label="Toggle Theme"
+            title={theme === "dark" ? "Switch to Light Mode" : "Switch to Dark Mode"}
+          >
+            {theme === "dark" ? "☀️" : "🌙"}
+          </button>
           <Button className="btn-logout" onClick={() => navigate("/")}>
             Exit Workspace
           </Button>
