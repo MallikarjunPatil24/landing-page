@@ -1,1 +1,109 @@
-/* Styles are inherited from App.css for now */
+.landing-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: radial-gradient(circle at top left, #f3f0ff 0%, #e6e0fa 40%, #c4b5fd 100%);
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.landing-card {
+  width: 100%;
+  max-width: 420px;
+  padding: 40px 30px;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 24px;
+  text-align: center;
+  box-shadow: 0 20px 40px rgba(108, 60, 240, 0.1), 0 1px 3px rgba(0, 0, 0, 0.05);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: fadeIn 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  box-sizing: border-box;
+}
+
+.logo-badge {
+  background: linear-gradient(135deg, #8b5cf6, #6d28d9);
+  color: white;
+  padding: 6px 16px;
+  border-radius: 50px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  margin-bottom: 24px;
+  box-shadow: 0 4px 12px rgba(109, 40, 217, 0.2);
+}
+
+.landing-title {
+  font-size: 32px;
+  font-weight: 700;
+  color: #1e1b4b;
+  margin: 0 0 16px 0;
+  line-height: 1.25;
+  background: linear-gradient(135deg, #1e1b4b 0%, #4c1d95 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.landing-subtitle {
+  font-size: 15px;
+  color: #4b5563;
+  line-height: 1.6;
+  margin: 0 0 32px 0;
+}
+
+.primary-cta {
+  background: linear-gradient(135deg, #6c3cf0, #4f28c4);
+  color: white;
+  font-weight: 600;
+  padding: 14px 28px;
+  font-size: 16px;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 10px 20px rgba(108, 60, 240, 0.3);
+  width: 100%;
+}
+
+.primary-cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px rgba(108, 60, 240, 0.4);
+}
+
+.primary-cta:active {
+  transform: translateY(1px);
+  opacity: 0.95;
+}
+
+.features-list {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 28px;
+  flex-wrap: wrap;
+}
+
+.feature-item {
+  font-size: 12px;
+  color: #4f46e5;
+  font-weight: 500;
+  background: rgba(99, 102, 241, 0.08);
+  padding: 4px 10px;
+  border-radius: 6px;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

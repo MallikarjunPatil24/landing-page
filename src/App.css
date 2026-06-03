@@ -1,138 +1,83 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+/* Reset and Global Styles */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
 
 body {
   margin: 0;
-  font-family: 'Poppins', sans-serif;
-  background: #f5f5f5;
+  font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  background-color: #020617;
+  color: #f8fafc;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-.container {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  height: 100vh;
+/* Scrollbar Customization */
+::-webkit-scrollbar {
+  width: 6px;
 }
 
-.card {
-  width: 320px;
-  padding: 30px 20px;
-  background: white;
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
   border-radius: 10px;
-  text-align: center;
-  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
 }
 
-h2 {
-  margin-bottom: 10px;
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Modern Typography defaults */
+h1, h2, h3, h4, h5, h6 {
+  color: #1e293b;
   font-weight: 600;
-  font-size: 24px;
 }
 
-p {
-  color: gray;
-  font-size: 14px;
-  margin-bottom: 24px;
-}
-
-/* Buttons */
+/* Base Form Inputs and Buttons Transitions */
 button {
-  width: 100%;
-  padding: 12px;
-  margin-top: 10px;
-  border: none;
-  border-radius: 6px;
-  cursor: pointer;
-  font-size: 16px;
   font-family: inherit;
-  transition: opacity 0.2s ease;
+  cursor: pointer;
+  outline: none;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 button:active {
-  opacity: 0.8;
+  transform: scale(0.98);
 }
 
+input {
+  font-family: inherit;
+  transition: all 0.2s ease;
+}
+
+/* Base button design tokens */
 .primary {
-  background: #6c3cf0;
+  background: linear-gradient(135deg, #6c3cf0, #5b30d3);
   color: white;
-  font-weight: 500;
+  font-weight: 600;
+  border: none;
+  box-shadow: 0 4px 10px rgba(108, 60, 240, 0.2);
+}
+
+.primary:hover {
+  box-shadow: 0 6px 14px rgba(108, 60, 240, 0.3);
+  opacity: 0.95;
 }
 
 .secondary {
   background: #e6dcff;
   color: #6c3cf0;
-  font-weight: 500;
+  font-weight: 600;
+  border: none;
 }
 
-button:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-
-/* Inputs */
-input:not([type="radio"]) {
-  width: 100%;
-  padding: 14px;
-  margin-top: 15px;
-  border: 1px solid #ccc;
-  border-radius: 8px; /* Rounded inputs */
-  font-family: inherit;
-  box-sizing: border-box;
-  font-size: 15px;
-}
-
-input:not([type="radio"]):focus {
-  outline: none;
-  border-color: #6c3cf0;
-}
-
-/* Signup radio */
-.radio-group {
-  text-align: left;
-  margin-top: 10px;
-}
-
-.radio-group p {
-  color: black;
-  margin-bottom: 5px;
-}
-
-.radio-group label {
-  margin-right: 10px;
-  font-size: 14px;
-  color: gray;
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-}
-
-/* Profile */
-.profile-card {
-  text-align: left;
-}
-
-.profile-info {
-  display: flex;
-  align-items: center;
-  gap: 15px;
-}
-
-.profile-info img {
-  width: 60px;
-  height: 60px;
-  border-radius: 50%;
-}
-
-.profile-info p {
-  margin: 0;
-  margin-top: 5px;
-}
-
-.profile-info h4 {
-  margin: 0;
-}
-
-.desc {
-  margin-top: 20px;
-  font-size: 13px;
-  color: gray;
+.secondary:hover {
+  background: #dcd0ff;
 }
